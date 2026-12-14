@@ -1,0 +1,15 @@
+AWSTemplateFormatVersion: "2010-09-09"
+
+Resources:
+  publicinstance1:
+    Type: AWS::EC2::Instance
+    Properties:
+      InstanceType: "t2.micro"
+      SubnetId: "subnet-06ffcc7d210dae429"
+      ImageId: "ami-0237a51fa1781e93d"
+      KeyName: "oliver"
+      Tags:
+        - Key: "UAT"
+          Value: "UAT DevOps"
+        - Key: "Region"
+          Value: "Singapore"
