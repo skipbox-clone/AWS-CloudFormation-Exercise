@@ -1,0 +1,236 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: 'Privat Subnet ap-southeasr-1 Default VPC'
+Resources:
+  customVPC:
+    Type: AWS::EC2::VPC
+    Properties:
+      CidrBlock: '10.0.0.0/16'
+      EnableDnsHostnames: true
+      EnableDnsSupport: true
+      InstanceTenancy: default
+      Tags:
+        - Key: Name
+          Value: custom-vpc
+
+  customIGW:
+    Type: AWS::EC2::InternetGateway
+    Properties:
+      Tags:
+        - Key: Name
+          Value: custom-IGW
+  attachIGW:
+    Type: AWS::EC2::VPCGatewayAttachment
+    Properties:
+      InternetGatewayId: !Ref customIGW
+      VpcId: !Ref customVPC
+
+  privateSubnet1: #private subnet 1
+    Type: AWS::EC2::Subnet
+    Properties:
+      # AssignIpv6AddressOnCreation: Boolean
+      AvailabilityZone: 'ap-southeast-1a'
+      # AvailabilityZoneId: String
+      CidrBlock: '10.0.0.0/20'
+      # EnableDns64: Boolean
+      # EnableLniAtDeviceIndex: Integer
+      # Ipv4IpamPoolId: String
+      # Ipv4NetmaskLength: Integer
+      # Ipv6CidrBlock: String
+      # Ipv6IpamPoolId: String
+      # Ipv6Native: Boolean
+      # Ipv6NetmaskLength: Integer
+      MapPublicIpOnLaunch: false
+      # OutpostArn: String
+      # PrivateDnsNameOptionsOnLaunch: 
+      # PrivateDnsNameOptionsOnLaunch
+      Tags: 
+        - Key: 'Name'
+          Value: 'Default-Private-Subnet1'
+        - Key: 'Region'
+          Value: 'Singapore'
+        - Key: 'Environment'
+          Value: 'Non Production'
+      VpcId: 
+        !Ref  customVPC
+  # routeTableforPrivateSubnet1:  
+  #   Type: AWS::EC2::RouteTable
+  #   Properties:
+  #     Tags: 
+  #       - Key: 'Name'
+  #         Value: RouteTablePrivateSub-1
+  #     VpcId:
+  #       !Ref  customVPC
+  # privateNetworkRouteTableAssociaton1:
+  #   Type: AWS::EC2::SubnetRouteTableAssociation
+  #   Properties:
+  #     RouteTableId: 
+  #       !Ref  routeTableforPrivateSubnet1
+  #     SubnetId: 
+  #       !Ref privateSubnet1
+
+  privateSubnet2: #private subnet 2
+    Type: AWS::EC2::Subnet
+    Properties:
+      # AssignIpv6AddressOnCreation: Boolean
+      AvailabilityZone: 'ap-southeast-1b'
+      # AvailabilityZoneId: String
+      CidrBlock: '10.0.16.0/20'
+      # EnableDns64: Boolean
+      # EnableLniAtDeviceIndex: Integer
+      # Ipv4IpamPoolId: String
+      # Ipv4NetmaskLength: Integer
+      # Ipv6CidrBlock: String
+      # Ipv6IpamPoolId: String
+      # Ipv6Native: Boolean
+      # Ipv6NetmaskLength: Integer
+      MapPublicIpOnLaunch: false
+      # OutpostArn: String
+      # PrivateDnsNameOptionsOnLaunch: 
+      #   PrivateDnsNameOptionsOnLaunch
+      Tags: 
+        - Key: 'Name'
+          Value: 'Default-Private-Subnet2'
+        - Key: 'Region'
+          Value: 'Singapore'
+        - Key: 'Environment'
+          Value: 'Non Production'
+      VpcId:
+        !Ref  customVPC
+  # routeTableforPrivateSubnet2: #RouteTablecreate
+  #   Type: AWS::EC2::RouteTable
+  #   Properties:
+  #     Tags: 
+  #       - Key: 'Name'
+  #         Value: RouteTablePrivateSub-2
+  #     VpcId:
+  #       !Ref  customVPC
+  # privateNetworkRouteTableAssociaton2:
+  #   Type: AWS::EC2::SubnetRouteTableAssociation
+  #   Properties:
+  #     RouteTableId: 
+  #       !Ref  routeTableforPrivateSubnet2
+  #     SubnetId: 
+  #       !Ref privateSubnet2
+    
+  privateSubnet3: #private subnet 3
+    Type: AWS::EC2::Subnet
+    Properties:
+      # AssignIpv6AddressOnCreation: Boolean
+      AvailabilityZone: 'ap-southeast-1c'
+      # AvailabilityZoneId: String
+      CidrBlock: '10.0.32.0/20'
+      # EnableDns64: Boolean
+      # EnableLniAtDeviceIndex: Integer
+      # Ipv4IpamPoolId: String
+      # Ipv4NetmaskLength: Integer
+      # Ipv6CidrBlock: String
+      # Ipv6IpamPoolId: String
+      # Ipv6Native: Boolean
+      # Ipv6NetmaskLength: Integer
+      MapPublicIpOnLaunch: false
+      # OutpostArn: String
+      # PrivateDnsNameOptionsOnLaunch: 
+      #   PrivateDnsNameOptionsOnLaunch
+      Tags: 
+        - Key: 'Name'
+          Value: 'Default-Private-Subnet3'
+        - Key: 'Region'
+          Value: 'Singapore'
+        - Key: 'Environment'
+          Value: 'Non Production'
+      VpcId:
+        !Ref  customVPC
+  # routeTableforPrivateSubnet3:
+  #   Type: AWS::EC2::RouteTable
+  #   Properties:
+  #     Tags: 
+  #       - Key: 'Name'
+  #         Value: RouteTablePrivateSub-3
+  #     VpcId:
+  #       !Ref  customVPC
+  # privateNetworkRouteTableAssociaton3:
+  #   Type: AWS::EC2::SubnetRouteTableAssociation
+  #   Properties:
+  #     RouteTableId: 
+  #       !Ref routeTableforPrivateSubnet3
+  #     SubnetId: 
+  #       !Ref privateSubnet3
+  
+  privateSubnet4: #private subnet 1
+    Type: AWS::EC2::Subnet
+    Properties:
+      # AssignIpv6AddressOnCreation: Boolean
+      AvailabilityZone: 'ap-southeast-1a'
+      # AvailabilityZoneId: String
+      CidrBlock: '10.0.48.0/20'
+      # EnableDns64: Boolean
+      # EnableLniAtDeviceIndex: Integer
+      # Ipv4IpamPoolId: String
+      # Ipv4NetmaskLength: Integer
+      # Ipv6CidrBlock: String
+      # Ipv6IpamPoolId: String
+      # Ipv6Native: Boolean
+      # Ipv6NetmaskLength: Integer
+      MapPublicIpOnLaunch: false
+      # OutpostArn: String
+      # PrivateDnsNameOptionsOnLaunch: 
+      # PrivateDnsNameOptionsOnLaunch
+      Tags: 
+        - Key: 'Name'
+          Value: 'Default-Private-Subnet4'
+        - Key: 'Region'
+          Value: 'Singapore'
+        - Key: 'Environment'
+          Value: 'Non Production'
+      VpcId: 
+        !Ref  customVPC
+  routeTableforPrivateSubnet4:  
+    Type: AWS::EC2::RouteTable
+    Properties:
+      Tags: 
+        - Key: 'Name'
+          Value: RouteTablePrivateSub-4
+      VpcId:
+        !Ref  customVPC
+  privateNetworkRouteTableAssociaton1:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId: 
+        !Ref  routeTableforPrivateSubnet4
+      SubnetId: 
+        !Ref privateSubnet4
+  
+  publicRouteTable:
+    Type: AWS::EC2::RouteTable
+    Properties:
+      VpcId: !Ref customVPC
+      Tags:
+        - Key: Name
+          Value: custom-public-RT
+
+  publicRoute:
+    Type: AWS::EC2::Route
+    DependsOn: attachIGW
+    Properties:
+      RouteTableId: !Ref publicRouteTable
+      DestinationCidrBlock: 0.0.0.0/0
+      GatewayId: !Ref customIGW
+
+  subnet1Association:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId: !Ref publicRouteTable
+      SubnetId: !Ref privateSubnet1
+
+  subnet2Association:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId: !Ref publicRouteTable
+      SubnetId: !Ref privateSubnet2
+
+  subnet3Association:
+    Type: AWS::EC2::SubnetRouteTableAssociation
+    Properties:
+      RouteTableId: !Ref publicRouteTable
+      SubnetId: !Ref privateSubnet3
+
